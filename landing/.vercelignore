@@ -1,2 +1,5 @@
 .taste-skill
 .gitignore
+package.json
+server.mjs
+.r2up*
