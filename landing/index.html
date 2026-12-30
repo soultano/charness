@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charness — агенты Claude Code и OpenCode в вашем Telegram</title>
+<meta name="description" content="Charness запускает Claude Code и OpenCode на вашем компьютере или сервере, а управляете вы ими из Telegram: текстом или голосом, одна тема — один проект.">
+<meta property="og:title" content="Charness — агенты в вашем Telegram">
+<meta property="og:description" content="Claude Code и OpenCode на вашей машине. Управление из Telegram текстом и голосом.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f4f1ea">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="/" rel="home">Charness</a>
+  <nav class="nav" aria-label="Разделы">
+    <a href="#how">Как работает</a>
+    <a href="#features">Возможности</a>
+    <a href="#start">Установка</a>
+    <a href="#price">Цена</a>
+    <a href="https://github.com/soultano/charness" class="nav-gh">GitHub</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- 1. Opening -->
+<section class="hero">
+  <div class="hero-text">
+    <h1>Claude Code и OpenCode у&nbsp;вас в&nbsp;Telegram</h1>
+    <p class="lead">Charness запускает ИИ-агентов на вашем компьютере или сервере. Вы пишете или наговариваете задачу в тему, агент делает работу и присылает результат: файл, ссылку, отчёт.</p>
+    <div class="actions">
+      <a class="btn btn-main" href="#start">Установить за 4 шага</a>
+      <a class="btn btn-ghost" href="https://github.com/soultano/charness">Код на GitHub</a>
+    </div>
+  </div>
+
+  <figure class="phone" aria-label="Пример темы в Telegram">
+    <div class="phone-bar">
+      <span class="phone-topic">Лендинг</span>
+      <span class="phone-status">🟢</span>
+    </div>
+    <ol class="chat">
+      <li class="msg me voice"><span class="wave" aria-hidden="true"></span><span class="dur">0:14</span><span class="sr">Голосовое: сделай лендинг и выложи на Vercel</span></li>
+      <li class="msg bot">Принял, делаю.</li>
+      <li class="msg bot tool">Собрал страницу, проверил на телефоне и компьютере, выложил.</li>
+      <li class="msg bot file"><span class="file-icon" aria-hidden="true"></span><span>screenshot.png</span></li>
+      <li class="msg bot">Готово: <u>charness-ru.vercel.app</u></li>
+    </ol>
+  </figure>
+</section>
+
+<!-- 2. Try it -->
+<section class="try" id="try">
+  <div class="try-head">
+    <h2>Одна тема — один проект</h2>
+    <p class="section-lead">Каждая тема группы привязана к своей папке, как вкладка терминала. Нажмите на тему, чтобы посмотреть разговор.</p>
+  </div>
+  <div class="window">
+    <div class="topics" role="tablist" aria-label="Темы" aria-orientation="vertical">
+      <button role="tab" id="tab-code" aria-controls="panel" aria-selected="true" data-scene="code"><span class="t-name">shop-api</span><span class="t-mark">🟢</span></button>
+      <button role="tab" id="tab-voice" aria-controls="panel" aria-selected="false" tabindex="-1" data-scene="voice"><span class="t-name">Ассистент</span><span class="t-mark">🟢</span></button>
+      <button role="tab" id="tab-watch" aria-controls="panel" aria-selected="false" tabindex="-1" data-scene="watch"><span class="t-name">Сервер</span><span class="t-mark">❗️</span></button>
+      <button role="tab" id="tab-content" aria-controls="panel" aria-selected="false" tabindex="-1" data-scene="content"><span class="t-name">Блог</span><span class="t-mark">❓</span></button>
+    </div>
+    <div class="panel" id="panel" role="tabpanel" aria-labelledby="tab-code" tabindex="0">
+      <div class="panel-bar"><span id="panel-title">shop-api</span><span class="panel-folder" id="panel-folder">~/projects/shop-api</span></div>
+      <ol class="chat chat-wide" id="panel-chat" aria-live="polite"></ol>
+    </div>
+  </div>
+  <p class="scene-note">Это иллюстрация, а не запись реального чата.</p>
+</section>
+
+<!-- 3. How it works -->
+<section class="how" id="how">
+  <h2>Телефон ничего не запускает. Всё работает у вас.</h2>
+  <ol class="path">
+    <li>
+      <span class="path-where">Телефон</span>
+      <p>Вы пишете в тему группы или в личку бота. Можно голосовым.</p>
+    </li>
+    <li>
+      <span class="path-where">Telegram</span>
+      <p>Бот забирает сообщение. Он сам ходит в Telegram, поэтому открытые порты не нужны.</p>
+    </li>
+    <li>
+      <span class="path-where">Ваш компьютер или VPS</span>
+      <p>Агент работает в папке проекта: читает код, запускает команды, правит файлы.</p>
+    </li>
+    <li>
+      <span class="path-where">Обратно в тему</span>
+      <p>Ответ, файлы, скриншоты и видео приходят в ту же тему.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- 4. Features -->
+<section class="features" id="features">
+  <h2>Что умеет</h2>
+  <dl class="feature-list">
+    <div><dt>Claude Code и OpenCode</dt><dd>В каждой теме свой агент. Две темы могут работать в одной папке параллельно.</dd></div>
+    <div><dt>Голос</dt><dd>Голосовые расшифровываются (Groq, OpenAI или ваш сервер) и уходят агенту как обычный текст.</dd></div>
+    <div><dt>Расписание</dt><dd>Запуски по cron, разово или N раз. Агент может сам поставить себе задачу на завтра в 9:00.</dd></div>
+    <div><dt>Сторож</dt><dd>Проверка команды по расписанию. Пока всё хорошо, молчит. При первом сбое пишет в тему и будит агента.</dd></div>
+    <div><dt>Файлы туда и обратно</dt><dd>Шлёте фото, документ или аудио, агент получает их. Он сам присылает графики, PDF, видео.</dd></div>
+    <div><dt>Несколько аккаунтов</dt><dd>Подписки Claude и ключи OpenCode рядом. Упёрлись в лимит — бот ждёт сброса или переключает на свободный аккаунт.</dd></div>
+    <div><dt>Переживает перезапуск</dt><dd>Агенты работают отдельными процессами. После рестарта бот подхватывает их, а сообщение, отправленное во время загрузки, не теряется.</dd></div>
+    <div><dt>Общий список дел</dt><dd>Каждый агент публикует, чем занят, и агенты одного репозитория видят списки друг друга.</dd></div>
+    <div><dt>Jira</dt><dd>Назначили тикет на пользователя-агента — агент читает описание и комментарии и берётся за работу.</dd></div>
+  </dl>
+</section>
+
+<!-- 5. Detail -->
+<section class="detail">
+  <div class="detail-text">
+    <h2>Видно, какая тема ждёт вас</h2>
+    <p>В конце названия темы стоит значок состояния. По списку тем сразу понятно, где нужен ответ. Вопрос агента закрепляется, поэтому уведомление приходит даже в заглушённой теме.</p>
+  </div>
+  <ul class="marks" aria-label="Значки состояния темы">
+    <li><span class="mark-icon">❓</span><span class="mark-topic">Mahjong</span><span class="mark-what">ждёт вашего ответа</span></li>
+    <li><span class="mark-icon">⏳</span><span class="mark-topic">Лендинг</span><span class="mark-what">работает</span></li>
+    <li><span class="mark-icon">🟢</span><span class="mark-topic">Отчёт</span><span class="mark-what">закончил</span></li>
+    <li><span class="mark-icon">❗️</span><span class="mark-topic">Сервер</span><span class="mark-what">застрял</span></li>
+    <li><span class="mark-icon">💤</span><span class="mark-topic">Архив</span><span class="mark-what">спит</span></li>
+  </ul>
+</section>
+
+<!-- 6. Laptop or server -->
+<section class="where">
+  <h2>Ноутбук или сервер</h2>
+  <div class="where-grid">
+    <article>
+      <h3>На ноутбуке</h3>
+      <p>Подходит, чтобы начать. Агенты работают, пока компьютер включён. Linux, macOS и Windows через WSL2.</p>
+    </article>
+    <article>
+      <h3>На VPS</h3>
+      <p>Агенты работают круглосуточно, даже когда ноутбук спит. Задачи по расписанию выполняются ночью, утром в теме ждёт результат.</p>
+    </article>
+  </div>
+</section>
+
+<!-- 7. Quick start -->
+<section class="start" id="start">
+  <h2>Установка</h2>
+  <p class="section-lead">Нужен Node.js 22.12 или новее и бот от <a href="https://t.me/BotFather">@BotFather</a>.</p>
+  <ol class="steps">
+    <li>
+      <p>Установите Charness</p>
+      <div class="cmd"><code>npm install -g charness</code><button type="button" class="copy" data-copy="npm install -g charness">Копировать</button></div>
+    </li>
+    <li>
+      <p>Положите токен бота в файл <code class="inline">~/.config/charness/.env</code></p>
+      <div class="cmd"><code>TELEGRAM_BOT_TOKEN=…</code><button type="button" class="copy" data-copy="TELEGRAM_BOT_TOKEN=">Копировать</button></div>
+    </li>
+    <li>
+      <p>Запустите из папки с проектами</p>
+      <div class="cmd"><code>cd ~/projects &amp;&amp; charness</code><button type="button" class="copy" data-copy="cd ~/projects && charness">Копировать</button></div>
+    </li>
+    <li>
+      <p>В теме группы привяжите папку и запустите агента</p>
+      <div class="cmd"><code>/bind my-project</code><button type="button" class="copy" data-copy="/bind my-project">Копировать</button></div>
+      <p class="step-after">Потом <code class="inline">/claude</code> или <code class="inline">/opencode</code>, и пишите задачу.</p>
+    </li>
+  </ol>
+  <p class="more">Полная настройка: Telegram, Jira, голос, обновления — в <a href="https://github.com/soultano/charness/blob/main/SETUP.md">SETUP.md</a>.</p>
+</section>
+
+<!-- 8. Price -->
+<section class="price" id="price">
+  <h2>Бесплатно для себя и небольших команд</h2>
+  <div class="price-grid">
+    <p><strong>Бесплатно</strong> для личных проектов, учёбы и организаций с выручкой до $500&nbsp;000 в год и командой до 20 человек.</p>
+    <p><strong>Платно</strong> для организаций крупнее: одна годовая лицензия по размеру компании, пользователей и агентов сколько угодно.</p>
+  </div>
+  <p class="more">Точные условия — в <a href="https://github.com/soultano/charness/blob/main/LICENSE">лицензии Charness License 2.0</a>.</p>
+</section>
+
+<!-- 9. FAQ -->
+<section class="faq">
+  <h2>Вопросы</h2>
+  <details>
+    <summary>Нужно ли открывать порты на сервере?</summary>
+    <p>Нет. Бот только сам подключается к Telegram, входящих соединений нет.</p>
+  </details>
+  <details>
+    <summary>Что будет, если бот перезапустится посреди задачи?</summary>
+    <p>Агент продолжит работу. Бот снова подключится к нему, а ответ придёт, когда всё поднимется.</p>
+  </details>
+  <details>
+    <summary>Можно ли дать доступ коллеге?</summary>
+    <p>Да. Командой <code class="inline">/access</code> админ разрешает участнику группы писать агенту в одной теме или во всех. Бот предупреждает, что такой человек сможет запускать любые команды в папке.</p>
+  </details>
+  <details>
+    <summary>На каком языке говорит бот?</summary>
+    <p>Бот знает 12 языков и выбирает язык для каждого чата. Сменить: <code class="inline">/language</code>.</p>
+  </details>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p>Это неофициальная страница форка <a href="https://github.com/soultano/charness">soultano/charness</a>. Charness создал Sergei Solo, оригинал: <a href="https://github.com/olosegres/charness">olosegres/charness</a>.</p>
+  <p class="notice">Copyright 2026 Sergei Solo (https://github.com/olosegres/charness). Licensed under the Charness License 2.0.</p>
+</footer>
+
+</body>
+</html>
